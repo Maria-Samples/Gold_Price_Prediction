@@ -7,20 +7,20 @@ from tensorflow.keras.layers import Input, GRU, Dense;
 from tensorflow.keras.optimizers import Adam;
 
 
-New_Daily_Gold_Rate =  pandas.read_csv('Dates_Gold_Prices.csv');
+New_Daily_Gold_Rate =  pandas.read_csv('avocado3.csv');
 
-features = ['Year', 'Month', "Day", "EUR"];
+features = ['Year', 'Week', 'Total Volume', 'Small Bags', 'Large Bags', 'XLarge Bags', 'type', 'region'];
 
 X = New_Daily_Gold_Rate[features];
 
-y = New_Daily_Gold_Rate['USD'];
+y = New_Daily_Gold_Rate['AveragePrice'];
 
 X_Train, X_Test, y_train, y_test = train_test_split(X, y, train_size = 0.8, shuffle=False);
 
 # [Input(shape=(2,1)), GRU(50), Dense(100)]
 GRU_model = Sequential();
 
-GRU_model.add(GRU(50, input_shape=(2,1), return_sequences=True));
+GRU_model.add(GRU(50, input_shape=(8,1), return_sequences=True));
 GRU_model.add(GRU(50));
 GRU_model.add(Dense(1));
 

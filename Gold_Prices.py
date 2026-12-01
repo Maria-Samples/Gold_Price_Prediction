@@ -2,13 +2,13 @@ import pandas;
 from sklearn.model_selection import train_test_split;
 from sklearn.ensemble import RandomForestRegressor;
 
-New_Daily_Gold_Rate =  pandas.read_csv('Data_Price_Gold_Months.csv');
+New_Daily_Gold_Rate =  pandas.read_csv('avocado2.csv');
 
-features = ['Year', 'Month'];
+features = ['Year', 'Week', 'Total Volume' , '4046', '4225', '4770', 'Total Bags', 'Small Bags', 'Large Bags', 'XLarge Bags', 'type' , '1'];
 
 X = New_Daily_Gold_Rate[features];
 
-y = New_Daily_Gold_Rate['#VALUE!'];
+y = New_Daily_Gold_Rate['AveragePrice'];
 
 X_Train, X_Test, y_train, y_test = train_test_split(X, y, train_size = 0.9, shuffle=False, random_state=42);
 
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import matplotlib;
 import numpy as np;
 matplotlib.use('svg');
-xpoints = X_Test['Year'] + X_Test['Month'];
+xpoints = X_Test['Year'];
 ypoints = np.array(y_pred);
 
 print(y_pred);
@@ -37,7 +37,7 @@ plt.plot(xpoints, ypoints, 'o');
 
 plt.savefig('graph.svg');
 
-xpoints = X_Test['Year'] + X_Test['Month'];
+xpoints = X_Test['Year'];
 ypoints = np.array(y_test);
 
 Graph = plt.figure();
